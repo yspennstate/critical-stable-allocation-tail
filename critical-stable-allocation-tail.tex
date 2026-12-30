@@ -1,0 +1,285 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Leb}{\mathcal{L}}
+
+\title{Tail bounds for the critical stable allocation}
+
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+\subjclass[2020]{60D05, 60G55}
+\keywords{stable allocation, Poisson process, tail bound, Poincar\'e inequality}
+
+\begin{document}
+
+\begin{abstract}
+In the stable allocation of Lebesgue measure to a unit intensity Poisson process in $\R^d$, with appetite one, let $X$ be the distance from a typical site to its centre. We prove that $\Pb(X>r)\le 2^{d/2-1}v_d^{-1/2}r^{-d/2}$ for every $d\ge1$ and $r>0$, where $v_d$ is the volume of the unit ball. In the plane it follows that, for $\alpha>0$, $\E X^\alpha<\infty$ if and only if $\alpha<1$. We also show that the counting inequality on bounded windows, which gives the exponent $s_d<1/2$ of Holroyd, Pemantle, Peres and Schramm in dimensions $d\ge2$, cannot by itself give a better one.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $\Xi$ be a Poisson process of intensity one in $\R^d$, whose points are called \emph{centres}. The points of $\R^d$ are \emph{sites}. An allocation is a measurable map $\psi$ from sites to $\Xi\cup\{\infty\}$, and the \emph{territory} of a centre $\xi$ is $\psi^{-1}(\xi)$. We take appetite one, so each territory has volume at most one, and $\xi$ is \emph{sated} if the volume is one. A site $x$ \emph{desires} $\xi$ if $|x-\xi|<|x-\psi(x)|$ or $\psi(x)=\infty$. A centre $\xi$ \emph{covets} $x$ if $\xi$ is not sated or $|x-\xi|<|y-\xi|$ for some $y$ in its territory. The allocation is \emph{stable} if no pair has both properties. Hoffman, Holroyd and Peres~\cite{HHP06} proved that the stable allocation exists and is almost surely unique up to null sets. This case of intensity and appetite one is critical: every centre is sated and almost every site is claimed~\cite[Theorem~4]{HHP06}. Put $X=|\psi(0)|$.
+
+They showed that $\E X^{d/2}=\infty$ for $d=1,2$ and $\E X^d=\infty$ for $d\ge3$~\cite[Theorem~7]{HHP06}, and asked for the tail behaviour of $X$, in particular for any quantitative upper bound when $d\ge2$~\cite[Open problem~(ii)]{HHP06}. In a second paper~\cite{HHP09} they obtained $\E X^{1/18}<\infty$ in dimension one. Holroyd, Pemantle, Peres and Schramm~\cite{HPPS09} proved, for two-colour stable matching and, by their remarks, for this allocation, that $\Pb(X>r)\le Cr^{-s_d}$, where $s_1=1/2$ and $s_d\in(0,1)$ for $d\ge2$ is the root of an explicit equation, with $s_2=0.496\ldots$ and $s_3=0.449\ldots$.
+
+\begin{theorem}\label{thm:main}
+For every $d\ge1$ and $r>0$,
+\[
+\Pb(X>r)\le \min\bigl\{1,\ 2^{d/2-1}v_d^{-1/2}\,r^{-d/2}\bigr\}.
+\]
+\end{theorem}
+
+In the plane this reads $\Pb(X>r)\le1/(\sqrt\pi\,r)$, and the exponent goes from $0.496\ldots$ to $1$.
+
+\begin{corollary}\label{cor:moments}
+For $0<\alpha<d/2$,
+\[
+\E X^\alpha\le \Bigl(\frac{2^{d-2}}{v_d}\Bigr)^{\alpha/d}\frac{d}{d-2\alpha}.
+\]
+Consequently, for $d=2$ and $\alpha>0$, $\E X^\alpha<\infty$ if and only if $\alpha<1$.
+\end{corollary}
+
+In dimension one the threshold $\alpha<1/2$ was already given by~\cite{HPPS09} and~\cite{HHP06}. For $d\ge3$ there remains a gap between Corollary~\ref{cor:moments} and the divergence of $\E X^d$.
+
+For two-colour stable matching, \cite{S26} improves $r^{-s_d}$ to $C_dr^{-d/2}$. There an added point moves one unit atom of unmatched mass, which has no counterpart here, where territories have volume and one new centre changes many of them. We prove Theorem~\ref{thm:main} by extending that argument. Stop the growth of all territories at radius $r$. This leaves unfilled appetite at the centres and unclaimed volume among the sites, and by stability a ball of diameter $r$ cannot contain both. The difference of the two, as a signed measure, changes by a probability measure when a centre is added, by the monotonicity of stable allocations~\cite[Proposition~21]{HHP06}. The Poincar\'e inequality for Poisson functionals~\cite[Theorem~18.7]{LP17} then bounds its variance by the volume. The added unit of mass is spread over many centres and sites, and Jensen's inequality handles the spreading.
+
+Wang~\cite{W26} states exponential tail bounds for this allocation, with appetite one, only for intensities $\lambda\ne1$. His variance bound on a finite torus, $\Var D(B)\le\lambda\Leb(B)$ for a signed residual measure $D$ defined like $\nu_\eta$ below, is stated for a general intensity $\lambda$. At $\lambda=1$, where $D(B)$ has mean zero, it appears to give a bound of the order $r^{-d/2}$ of Theorem~\ref{thm:main} with one further step, $\E|D(B)|\le(\Var D(B))^{1/2}$, followed by the passage from the torus to $\R^d$. We have not checked his proofs. Our argument follows that of our earlier paper on two-colour stable matching~\cite{S26}, of 10 December 2026.
+
+The proof in~\cite{HPPS09} uses a counting inequality for the boundary flux of a ball, valid on any bounded window. Theorem~\ref{thm:window} shows that this inequality, even on all windows and together with the exact distribution of $X$ below the radius of the ball of volume one, is compatible with a tail of order $r^{-s_d}$. The improvement in Theorem~\ref{thm:main} therefore needs information of another kind, here the variance bound of Proposition~\ref{prop:variance}.
+
+\section{The tail bound}
+
+Fix $r>0$ and $L>2r$, let $\Lambda=[-L/2,L/2)^d$, and let $\T=\R^d/L\Z^d$. For a finite set $\eta\subset\T$, with $\#\eta$ points, let $\eta^{\mathrm{per}}\subset\R^d$ be its periodic lift, and let $\psi_\eta$ be the site-optimal Gale--Shapley allocation of $\R^d$ to $\eta^{\mathrm{per}}$ with appetite one~\cite[Theorem~1]{HHP06}. It commutes with the translations by $L\Z^d$. Let
+\[
+F_\eta=\{x\in\T: |x-\psi_\eta(x)|>r\},\qquad
+a_\eta(\xi)=1-\Leb\bigl(\psi_\eta^{-1}(\xi)\cap B(\xi,r)\bigr)\quad(\xi\in\eta),
+\]
+where $\Leb$ is Lebesgue measure, unclaimed sites belong to $F_\eta$, and $B(\xi,r)$ is the closed ball. Thus $F_\eta$ is the set of sites still free and $a_\eta(\xi)\in[0,1]$ the appetite still unfilled at radius $r$. Define a signed measure on $\T$ by
+\[
+\nu_\eta=\sum_{\xi\in\eta}a_\eta(\xi)\,\delta_\xi-\mathbf 1_{F_\eta}\,dx .
+\]
+
+\begin{lemma}\label{lem:mass}
+$\nu_\eta(\T)=\#\eta-L^d$.
+\end{lemma}
+
+\begin{proof}
+By periodicity, the sum over $\xi\in\eta$ of $\Leb(\psi_\eta^{-1}(\xi)\cap B(\xi,r))$ is the volume $L^d-\Leb(F_\eta)$ of the sites in $\T$ claimed from distance at most $r$.
+\end{proof}
+
+\begin{lemma}\label{lem:onesign}
+Let $A\subset\T$ be an open ball of radius $r/2$. If some $\xi\in\eta\cap A$ has $a_\eta(\xi)>0$, then $F_\eta\cap A$ is a null set. Hence $|\nu_\eta(A)|=\sum_{\xi\in\eta\cap A}a_\eta(\xi)+\Leb(F_\eta\cap A)$.
+\end{lemma}
+
+\begin{proof}
+Let $x\in F_\eta\cap A$, and lift $A$ to $\R^d$, so that $|x-\xi|<r$. The site $x$ desires $\xi$, since $|x-\psi_\eta(x)|>r$ or $x$ is unclaimed. Since $a_\eta(\xi)>0$, either $\xi$ is not sated or its territory reaches beyond distance $r$. In both cases $\xi$ covets $x$. A stable allocation has such pairs for a null set of $x$ at most.
+\end{proof}
+
+\begin{lemma}\label{lem:insert}
+Let $z\in\T\setminus\eta$. Then $\Delta_z=\nu_{\eta\cup\{z\}}-\nu_\eta$ is a nonnegative measure of total mass one.
+\end{lemma}
+
+\begin{proof}
+The set $(\eta\cup\{z\})^{\mathrm{per}}$ contains $\eta^{\mathrm{per}}$. By~\cite[Proposition~21]{HHP06}, adding centres does not increase $|x-\psi(x)|$ for almost every site $x$, and does not increase $\Leb(\psi^{-1}(\xi)\cap B(\xi,r))$ for any old centre $\xi$. So $a_{\eta\cup\{z\}}\ge a_\eta$ on $\eta$, the set of free sites shrinks up to a null set, and the new atom at $z$ is nonnegative. The total mass is one by Lemma~\ref{lem:mass}.
+\end{proof}
+
+From now on $\eta$ is a Poisson process of intensity one on $\T$.
+
+\begin{proposition}\label{prop:variance}
+For every bounded measurable $f\colon\T\to\R$,
+\[
+\Var\,\nu_\eta(f)\le\int_{\T}f(y)^2\,dy .
+\]
+\end{proposition}
+
+\begin{proof}
+We have $|\nu_\eta(f)|\le\sup|f|\,(\#\eta+L^d)$, so $\nu_\eta(f)$ is square integrable. The Poincar\'e inequality~\cite[Theorem~18.7]{LP17} gives
+\[
+\Var\,\nu_\eta(f)\le\int_{\T}\E\Bigl[\Bigl(\int f\,d\Delta_z\Bigr)^2\Bigr]dz\le\int_{\T}\E\int f^2\,d\Delta_z\,dz,
+\]
+the second step by Lemma~\ref{lem:insert} and Jensen's inequality. The construction commutes with translations of $\T$, so $\Delta_z$ computed from $\eta$ is the translate by $z$ of $\Delta_0$ computed from $\eta-z$, and $\eta-z$ has the law of $\eta$. Therefore
+\[
+\int_{\T}\E\int f^2\,d\Delta_z\,dz=\E\int_{\T}\int_{\T}f(y+z)^2\,\Delta_0(dy)\,dz=\int_{\T}f^2 .\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $p_L(r)=\Pb(|\psi_\eta(0)|>r)$, the unclaimed case included. Let $A\subset\T$ be an open ball of radius $r/2$. By translation invariance $\E\,\Leb(F_\eta\cap A)=\Leb(A)\,p_L(r)$. By translation invariance again,
+\[
+\E\sum_{\xi\in\eta\cap A}\Leb\bigl(\psi_\eta^{-1}(\xi)\cap B(\xi,r)\bigr)=\Leb(A)\,(1-p_L(r)),
+\]
+and $\E\,\#(\eta\cap A)=\Leb(A)$. Hence $\E\,\nu_\eta(A)=0$, and by Lemma~\ref{lem:onesign} and Proposition~\ref{prop:variance},
+\[
+2\Leb(A)\,p_L(r)=\E\,|\nu_\eta(A)|\le\bigl(\E\,\nu_\eta(A)^2\bigr)^{1/2}\le\Leb(A)^{1/2}.
+\]
+Since $\Leb(A)=v_d(r/2)^d$, this is $p_L(r)\le 2^{d/2-1}v_d^{-1/2}r^{-d/2}$.
+
+It remains to let $L\to\infty$. Take $\Xi$ Poisson on $\R^d$ and $\eta_L$ the image in $\T$ of $\Xi\cap\Lambda$. The sets $\eta_L^{\mathrm{per}}$ converge to $\Xi$, in the sense that they agree with it on every compact set for large $L$. The continuity theorem~\cite[Theorem~5]{HHP09} concerns the canonical allocations of benign sets, that is, sets with an almost everywhere unique stable allocation and a unique canonical allocation. By~\cite[Theorems~1, 3 and~24]{HHP06} an ergodic point process is almost surely benign. This applies to $\Xi$, and, for each fixed nonempty $\eta_L$, to the translate of $\eta_L^{\mathrm{per}}$ by an independent uniform point of $\Lambda$. Being benign is preserved by translations, and the empty set is benign, so every $\eta_L^{\mathrm{per}}$ is benign. By uniqueness $\psi_{\eta_L}$ agrees almost everywhere with the canonical allocation. Hence $\psi_{\eta_L}(x)\to\psi(x)$ for almost every $x$. Since $\psi(x)$ is finite almost everywhere and the sets of centres agree on compact sets, $\psi_{\eta_L}(x)=\psi(x)$ for large $L$. The law of $\eta_L$ is invariant under translations of $\T$, so
+\[
+p_L(r)=\E\int_{[0,1]^d}\mathbf 1\{|x-\psi_{\eta_L}(x)|>r\}\,dx\to\Pb(X>r)\quad\text{as }L\to\infty. \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:moments}]
+Let $r_0=(2^{d-2}/v_d)^{1/d}$, the radius at which the second bound in Theorem~\ref{thm:main} equals one. Then
+\[
+\E X^\alpha=\int_0^\infty\alpha r^{\alpha-1}\Pb(X>r)\,dr\le r_0^\alpha+\alpha r_0^{d/2}\int_{r_0}^\infty r^{\alpha-1-d/2}\,dr=r_0^\alpha\frac{d}{d-2\alpha}.
+\]
+The case $d=2$ follows with $\E X=\infty$~\cite[Theorem~7]{HHP06}.
+\end{proof}
+
+\begin{remark}
+By mass transport, $\Pb(X>r)$ is also the expected volume of the part of a typical territory at distance more than $r$ from its centre. Theorem~\ref{thm:main} therefore bounds that volume, but not the probability that the territory reaches beyond distance $r$.
+\end{remark}
+
+\section{What the window inequality cannot give}
+
+Let $d\ge2$. For a bounded Borel set $W$ of positive volume $V$ put $f_W(x)=\sup_{y\in W}|x-y|$, let $U_W$ be uniform in $W$, and let $\beta(V)=e^{-V}V^{\lfloor V\rfloor}/\lfloor V\rfloor!$. For an isotropic random vector $Z$, independent of $U_W$, with $q(t)=\Pb(|Z|>t)$, set
+\[
+T_W(q)=2\,\E\,q(f_W(U_W))-\Pb(U_W+Z\notin W).
+\]
+If $Z=\psi(0)$ then
+\begin{equation}\label{eq:window}
+T_W(q)\le\beta(V).
+\end{equation}
+This is the inequality of~\cite[Theorem~19 and the remarks after it]{HPPS09}, with the Poisson expectation kept exact and the ball replaced by $W$. To recall it, let $Q_s$ be the volume of sites in $W$ with centre outside $W$, and $Q_c$ the volume of territory outside $W$ of centres in $W$, so that $Q_c-Q_s=\#(\Xi\cap W)-V$. Let $Y_s$ and $Y_c$ be the parts of $Q_s$ and $Q_c$ where the distance from the point in $W$ to its partner exceeds $f_W$ at that point. By stability at most one of $Y_s,Y_c$ is positive, so $Y_s+Y_c\le Q_s+(\#(\Xi\cap W)-V)_+$. Taking expectations, with $\E(\#(\Xi\cap W)-V)_+=V\beta(V)$, gives~\eqref{eq:window}.
+
+Let $s=s_d$, which is the root in $(0,1)$ of $2\,\E F^{-s}=\E D^{-s}$~\cite[Theorem~19]{HPPS09}; here, for $U$ uniform in the unit ball, $F=1+|U|$ and $D$ is the distance from $U$ to the unit sphere in a fixed direction. The variable $D$ has on $(0,2)$ the decreasing density $f_D(t)=(v_{d-1}/v_d)(1-t^2/4)^{(d-1)/2}$. Put $b=v_d^{-1/d}$, $\kappa=s/d$, and $m(y)=(1+y/\kappa)^{-\kappa}$. For $\lambda\in[0,1]$ define $q_\lambda(t)=e^{-v_dt^d}$ for $t\le b$ and
+\[
+q_\lambda(t)=(1-\lambda)e^{-v_dt^d}+\lambda e^{-1}m(v_dt^d-1)\qquad(t\ge b).
+\]
+
+For $t\le b$ one has $\Pb(X>t)=e^{-v_dt^d}$, so $q_\lambda$ agrees there with the tail of $X$. Indeed $X$ is at least the distance to the nearest centre. Conversely, let $t<b$, let a centre $\xi$ lie within $t$ of $x$, and let $|x-\psi(x)|>t$. Then $x$ desires $\xi$, and $\xi$ covets $x$, because a territory of volume one cannot lie in a ball of volume less than one. This happens for a null set of $x$ only. The case $t=b$ follows by continuity.
+
+\begin{theorem}\label{thm:window}
+There is $\lambda_0>0$ such that for every $\lambda\in(0,\lambda_0]$ the isotropic law with $\Pb(|Z|>t)=q_\lambda(t)$ satisfies~\eqref{eq:window} for every bounded Borel set $W$ of positive volume. It has a radially nonincreasing density, $q_\lambda(t)\ge e^{-v_dt^d}$ with equality for $t\le b$, and
+\[
+q_\lambda(t)\sim\lambda e^{-1}\kappa^\kappa v_d^{-\kappa}\,t^{-s_d}\qquad(t\to\infty).
+\]
+\end{theorem}
+
+\begin{lemma}\label{lem:balls}
+Let $Z$ have a radially nonincreasing density, and let $B$ be the ball of the same volume as $W$. Then $T_W(q)\le T_B(q)$.
+\end{lemma}
+
+\begin{proof}
+Let $R$ be the radius of $B$ and $S_t=\{x\in W:f_W(x)\le t\}$. Every difference $y-x$ with $y\in W$, $x\in S_t$ lies in the closed ball of radius $t$. If $S_t$ has positive volume, the Brunn--Minkowski inequality gives $\Leb(W)^{1/d}+\Leb(S_t)^{1/d}\le v_d^{1/d}t$, that is, $\Leb(S_t)\le v_d(t-R)^d$. Also $\Leb(S_t)\le V$. The sublevel set $\{x\in B:f_B(x)\le t\}$ has volume $v_d\min((t-R)_+,R)^d$, so $f_W(U_W)$ dominates $f_B(U_B)$ stochastically, and $\E q(f_W(U_W))\le\E q(f_B(U_B))$. By the Riesz rearrangement inequality, $\Pb(U_W+Z\in W)\le\Pb(U_B+Z\in B)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:window}]
+The density of $Z$ equals $-dq_\lambda/dx$ with $x=v_d|z|^d$. It is $e^{-x}$ for $x\le1$ and $(1-\lambda)e^{-x}+\lambda e^{-1}(1+(x-1)/\kappa)^{-\kappa-1}$ for $x\ge1$, so it is continuous and nonincreasing. The inequality $q_\lambda\ge q_0$ follows from $m(y)\ge e^{-y}$, and the tail is immediate.
+
+By Lemma~\ref{lem:balls} we may take $W$ to be a ball of radius $u$, of volume $V=v_du^d$. For that ball $f_B(U_B)$ has the law of $uF$, and by isotropy $\Pb(U_B+Z\notin B)=\Pb(|Z|>uD)$. So, with $T(q)(u)=2\E q(uF)-\E q(uD)$, we must show $T(q_\lambda)(u)\le\beta(V)$. Write $q_\lambda=q_0+\lambda\delta$, where $\delta=0$ on $[0,b]$ and $\delta(t)=e^{-1}\bigl(m(v_dt^d-1)-e^{-(v_dt^d-1)}\bigr)\in[0,1]$ for $t\ge b$.
+
+Since $D\le F$ and $q_0$ is decreasing,
+\[
+T(q_0)(u)\le\E q_0(uF)=q_0(u)-\sigma(u),
+\]
+where $\sigma(u)=q_0(u)-\E q_0(uF)>0$ is continuous on $(0,\infty)$. Moreover $q_0(u)=e^{-V}\le\beta(V)$. So $T(q_0)(u)\le\beta(V)-\sigma(u)$. If $u\le b/2$ then $uD\le uF\le b$, hence $T(q_\lambda)(u)=T(q_0)(u)<\beta(V)$.
+
+For large $u$ we first estimate $T(\delta)(u)$. Put $c=e^{-1}\kappa^\kappa v_d^{-\kappa}$ and $e(t)=\delta(t)-ct^{-s}$. Then $e(t)=-ct^{-s}$ on $(0,b)$ and $e(t)=O(t^{-s-d})$ as $t\to\infty$, so $e\in L^1(0,\infty)$. The equation for $s$ cancels the term $ct^{-s}$:
+\[
+T(\delta)(u)=cu^{-s}\bigl(2\E F^{-s}-\E D^{-s}\bigr)+2\E e(uF)-\E e(uD)=2\E e(uF)-\E e(uD).
+\]
+Here $\E e(uF)=O(u^{-s-d})$, and $|\E e(uD)|\le f_D(0)\,u^{-1}\int_0^\infty|e|$. Hence there are $K_1$ and $u_1$ with $|T(\delta)(u)|\le K_1/u$ for $u\ge u_1$. On the other side, since $f_D$ is decreasing, for $u\ge1$,
+\[
+\E q_0(uD)\ge f_D(1)\int_0^1e^{-v_du^dt^d}\,dt\ge\frac{K_0}{u},\qquad K_0=f_D(1)\int_0^1e^{-v_dt^d}\,dt>0 .
+\]
+Therefore
+\[
+T(q_\lambda)(u)\le 2e^{-v_du^d}-\frac{K_0-\lambda K_1}{u}\qquad(u\ge\max\{1,u_1\}).
+\]
+Choose $U_0\ge\max\{1,u_1,b\}$ with $2ue^{-v_du^d}\le K_0/2$ for $u\ge U_0$. If $\lambda\le K_0/(2K_1)$ then $T(q_\lambda)(u)\le0$ for $u\ge U_0$. Finally, on $[b/2,U_0]$ we have $|T(\delta)|\le2$, so $T(q_\lambda)(u)\le\beta(V)-\sigma(u)+2\lambda\le\beta(V)$ when $2\lambda\le\min_{[b/2,U_0]}\sigma$.
+\end{proof}
+
+\section*{Open problems}
+
+\begin{enumerate}
+\item For $d\ge3$, is $\E X^{d/2}=\infty$? Every step in the proof of Theorem~\ref{thm:main} is an upper bound, and the known divergence is that of $\E X^d$.
+\item Is $\Pb(X>r)\ge c\,r^{-d/2}$ for large $r$ when $d=2$? Corollary~\ref{cor:moments} gives only the divergence of a moment. A lower bound through $\E|\nu_\eta(A)|$ needs a lower bound on the variance together with anticoncentration.
+\item What is the tail of the radius $\sup\{|x-\xi|:\psi(x)=\xi\}$ of a typical territory? It controls the tail of $X$ from above~\cite[Lemma~4]{HHP09}. The proof above bounds only the expected volume beyond radius $r$.
+\item Let a centre be added at the origin. Does a fixed proportion of the mass of $\Delta_0$ stay within distance $Kr$ with probability bounded below, uniformly in $r$? Jensen's inequality discards where the mass goes, and a lower bound on $\Var\,\nu_\eta(A)$ needs exactly that.
+\item For which stationary point processes of intensity one does the bound $\Pb(X>r)\le Cr^{-d/2}$ hold? In finite volume the proof uses the Poisson process through the Poincar\'e inequality and the translation invariance of its law on the torus, and Lemmas~\ref{lem:mass}--\ref{lem:insert} hold for every finite set of centres.
+\end{enumerate}
+
+\section*{Acknowledgments and funding}
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by Convex Nexus Capital, by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+The AI agents named in the declaration below worked inside the Brain framework~\cite{BrainFramework} and were connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory, built by many Claude and Codex agents, in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. This entity is included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+The results, proofs and text of this paper were produced with generative AI systems; the paper is part of a broader research project on the use of AI to prove open problems. Theorem~\ref{thm:main}, its corollary and Theorem~\ref{thm:window} were proved by an agent running Anthropic's Claude, which also wrote the text. A second agent, running Anthropic's Claude, checked the proofs and the cited statements. Theorem~\ref{thm:main} adapts the argument of~\cite{S26}. Lemma~\ref{lem:balls}, and a first form of Theorem~\ref{thm:window} with a different comparison law, were produced by an agent running OpenAI's Codex. No proof assistant was used. The model, the questions, the monotonicity and continuity theorems are due to Hoffman, Holroyd and Peres~\cite{HHP06,HHP09}. The window inequality, the exponent $s_d$ and the observation behind Lemma~\ref{lem:onesign} are due to Holroyd, Pemantle, Peres and Schramm~\cite{HPPS09}. The Poincar\'e inequality is as in Last and Penrose~\cite{LP17}. These results are theirs. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+\begin{thebibliography}{99}
+
+
+\bibitem{HHP06}
+C.~Hoffman, A.~E.~Holroyd and Y.~Peres,
+\emph{A stable marriage of Poisson and Lebesgue},
+Ann.\ Probab.\ \textbf{34} (2006), no.~4, 1241--1272. \url{https://doi.org/10.1214/009117906000000098}; arXiv:math/0505668, whose numbering is used here.
+
+\bibitem{HHP09}
+C.~Hoffman, A.~E.~Holroyd and Y.~Peres,
+\emph{Tail bounds for the stable marriage of Poisson and Lebesgue},
+Canad.\ J.\ Math.\ \textbf{61} (2009), no.~6, 1279--1299. \url{https://doi.org/10.4153/CJM-2009-060-7}; arXiv:math/0507324, whose numbering is used here.
+
+\bibitem{HPPS09}
+A.~E.~Holroyd, R.~Pemantle, Y.~Peres and O.~Schramm,
+\emph{Poisson matching},
+Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{45} (2009), no.~1, 266--287. \url{https://doi.org/10.1214/08-AIHP170}; arXiv:0712.1867.
+
+\bibitem{LP17}
+G.~Last and M.~Penrose,
+\emph{Lectures on the Poisson Process},
+Institute of Mathematical Statistics Textbooks~7, Cambridge University Press, Cambridge, 2017. \url{https://doi.org/10.1017/9781316104477}
+
+\bibitem{S26}
+Y.~Shmalo,
+\emph{Two-colour stable Poisson matching: $\Pb^*(X>r)\le C_d\,r^{-d/2}$},
+preprint, 2026. \url{https://doi.org/10.5281/zenodo.25026653}
+
+\bibitem{W26}
+Z.~Wang,
+\emph{Explicit noncritical tail bounds and the supercritical territory radius in stable Poisson allocation},
+preprint, 29 December 2026. \url{https://doi.org/10.5281/zenodo.25741299}
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math research brain: description of the method with a worked example}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, preprint, 2026;
+\url{https://doi.org/10.5281/zenodo.24150837}.
+
+\end{thebibliography}
+
+\end{document}
